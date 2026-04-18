@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OBTI 上班人格鉴定 — SBTI 职场牛马篇</title>
+<meta name="description" content="SBTI测完了你这个人，OBTI测的是你上班变成了什么玩意儿。26道混合风格的题，纯娱乐鉴定你的职场牛马灵魂。">
+<meta property="og:title" content="OBTI — SBTI 职场牛马篇">
+<meta property="og:description" content="SBTI精神续作。现在轮到你的职场牛马灵魂了。题目已按人格语言差异重写。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OBTI — SBTI 打工人DLC">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a12;--card:#12121f;--text:#f1f0ff;--sub:#a0a0cc;
+  --accent:#6366f1;--accent2:#22d3ee;--accent3:#f472b6;
+}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  background:var(--bg);color:var(--text);
+  -webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;
+}
+.page{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:24px;
+  opacity:0;pointer-events:none;transition:opacity .4s ease,transform .4s ease;
+  transform:translateY(12px);overflow-y:auto;
+}
+.page.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+.container{width:100%;max-width:400px;text-align:center}
+
+/* ===== Landing ===== */
+.logo{font-size:72px;font-weight:900;letter-spacing:-2px;
+  background:linear-gradient(135deg,#6366f1,#22d3ee,#f472b6);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:8px;line-height:1;
+}
+.logo-sub{font-size:13px;color:var(--sub);letter-spacing:4px;margin-bottom:32px;text-transform:uppercase}
+.tagline{font-size:20px;font-weight:700;margin-bottom:12px;line-height:1.5}
+.tagline em{font-style:normal;color:#22d3ee}
+.desc{font-size:14px;color:var(--sub);line-height:1.8;margin-bottom:40px}
+.btn-start{
+  display:inline-block;padding:16px 48px;border:none;border-radius:50px;
+  font-size:18px;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#6366f1,#22d3ee);
+  box-shadow:0 4px 24px rgba(99,102,241,.5);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-start:active{transform:scale(.96);box-shadow:0 2px 12px rgba(99,102,241,.4)}
+.disclaimer{font-size:11px;color:#555;margin-top:24px;line-height:1.6}
+.landing-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.landing-bg span{
+  position:absolute;font-size:28px;opacity:.08;
+  animation:floatUp 12s linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(100vh) rotate(0deg);opacity:.08}
+  50%{opacity:.12}
+  100%{transform:translateY(-100px) rotate(360deg);opacity:0}
+}
+.container{position:relative;z-index:1}
+
+/* ===== Quiz ===== */
+#page-quiz{justify-content:flex-start;padding-top:40px}
+.progress-wrap{width:100%;max-width:400px;margin-bottom:32px}
+.progress-info{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:8px}
+.progress-bar{height:4px;background:#222;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#7c5cfc,#00c9a7);border-radius:2px;transition:width .3s ease}
+.q-text{font-size:17px;font-weight:600;line-height:1.65;margin-bottom:28px;min-height:52px;text-align:left}
+.options{display:flex;flex-direction:column;gap:12px;width:100%}
+.opt-btn{
+  width:100%;padding:16px 20px;border:1.5px solid #2a2a44;border-radius:14px;
+  background:var(--card);color:var(--text);font-size:15px;line-height:1.5;
+  text-align:left;cursor:pointer;transition:all .2s;
+}
+.opt-btn:active{transform:scale(.98)}
+.opt-btn.selected{border-color:#7c5cfc;background:rgba(124,92,252,.12)}
+.opt-btn.flash{animation:flash .35s ease}
+@keyframes flash{
+  0%{background:rgba(124,92,252,.12)}
+  50%{background:rgba(124,92,252,.3)}
+  100%{background:rgba(124,92,252,.12)}
+}
+
+/* ===== Loading ===== */
+.loading-emoji{font-size:128px;margin-bottom:20px;animation:bounce 1s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.loading-text{font-size:16px;color:var(--sub);transition:opacity .3s}
+.loading-dots::after{content:'';animation:dots 1.5s infinite}
+@keyframes dots{0%{content:''}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+
+/* ===== Result ===== */
+#page-result{justify-content:flex-start;padding:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.result-card{
+  width:100%;max-width:420px;margin:0 auto;
+  background:linear-gradient(180deg,#1a1a2e 0%,#0f0f1e 100%);
+  color:#f0efff;padding:40px 28px 32px;
+  border-bottom:4px solid var(--accent);
+}
+.rc-header{font-size:11px;letter-spacing:4px;color:#ccc;margin-bottom:28px;text-transform:uppercase}
+.rc-emoji{font-size:72px;margin-bottom:12px;filter:drop-shadow(0 8px 20px rgba(0,0,0,.15))}
+.rc-name{font-size:34px;font-weight:900;margin-bottom:8px;line-height:1.2;letter-spacing:1px}
+.rc-code{
+  display:inline-block;font-size:13px;letter-spacing:3px;
+  color:var(--accent);border:1.5px solid #6366f1;border-radius:20px;
+  padding:5px 18px;margin-bottom:12px;background:rgba(99,102,241,.15);
+}
+.rc-letter{
+  font-size:15px;letter-spacing:6px;color:#999;margin-bottom:20px;font-family:monospace;background:rgba(99,102,241,0.1);padding:4px 16px;border-radius:12px;display:inline-block;
+}
+.rc-desc{font-size:14.5px;line-height:2;color:#e0ddff;margin-bottom:28px;text-align:left}
+.rc-divider{height:1px;background:linear-gradient(90deg,transparent,#555,transparent);margin:0 -28px 24px}
+.dim-section-title{font-size:12px;color:#bbb;letter-spacing:2px;margin-bottom:16px}
+.dim-row{display:flex;align-items:center;margin-bottom:12px;font-size:12px}
+.dim-label{width:52px;text-align:right;color:#bbb;flex-shrink:0}
+.dim-bar-wrap{flex:1;height:8px;background:#2a2a3a;border-radius:4px;margin:0 10px;overflow:hidden;position:relative}
+.dim-bar{height:100%;border-radius:4px;transition:width 1s ease .3s}
+.dim-label-r{width:52px;color:#bbb;flex-shrink:0}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;text-align:left}
+.stat-item{background:rgba(30,30,50,0.7);border-radius:12px;padding:14px}
+.stat-label{font-size:11px;color:#bbb;margin-bottom:6px}
+.stat-value{font-size:13px;font-weight:600;color:#f0efff;line-height:1.5}
+.survival-bar{height:6px;background:#333;border-radius:3px;margin-top:6px;overflow:hidden}
+.survival-fill{height:100%;border-radius:3px;transition:width 1.2s ease .5s}
+.rc-match{display:flex;gap:12px;margin:20px 0;text-align:left}
+.match-card{flex:1;background:rgba(30,30,50,0.7);border-radius:12px;padding:14px}
+.match-title{font-size:11px;color:#bbb;margin-bottom:6px}
+.match-name{font-size:14px;font-weight:700;color:#f0efff}
+.match-type{font-size:11px;color:#aaa;margin-top:2px}
+.rc-pct{font-size:13px;color:#ccc;margin:20px 0 4px}
+.rc-pct strong{color:var(--accent);font-size:22px}
+.rc-footer{margin-top:24px;padding-top:20px;border-top:1px solid #444;font-size:11px;color:#ccc}
+.rc-footer-url{font-weight:600;color:var(--accent);font-size:13px;margin-top:4px}
+.result-actions{
+  width:100%;max-width:420px;margin:0 auto;
+  background:var(--bg);padding:20px 28px 40px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.share-hint{font-size:13px;color:var(--sub);margin-bottom:4px}
+.btn-retry{
+  padding:14px 40px;border:1.5px solid #333;border-radius:50px;
+  background:transparent;color:var(--text);font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-retry:active{background:#222}
+.btn-copy{
+  padding:14px 40px;border:none;border-radius:50px;
+  background:linear-gradient(135deg,#7c5cfc,#5a3cda);
+  color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:transform .2s;
+}
+.btn-copy:active{transform:scale(.96)}
+.btn-share-row{display:flex;gap:10px;width:100%;max-width:340px}
+.btn-share-row button{flex:1}
+.btn-wechat{
+  padding:14px 20px;border:none;border-radius:50px;
+  background:#07C160;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s;
+}
+.btn-wechat:active{transform:scale(.96)}
+.btn-save{
+  padding:14px 20px;border:1.5px solid #333;border-radius:50px;
+  background:transparent;color:var(--text);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.btn-save:active{background:#222}
+.toast{
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);
+  background:rgba(0,0,0,.8);color:#fff;padding:12px 24px;border-radius:8px;
+  font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:999;
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+</head>
+<body>
+
+<div id="page-landing" class="page active">
+  <div class="landing-bg" id="landing-bg"></div>
+  <div class="container">
+    <div class="logo">OBTI</div>
+    <div class="logo-sub">Office Behavior Type Indicator</div>
+    <div class="tagline">SBTI 测完了你这个人<br>现在测你上班变成了<em>什么东西</em></div>
+    <div class="desc">
+      MBTI 觉得你是建筑师<br>
+      SBTI 觉得你是社死牛马<br>
+      <strong style="color:#eee">OBTI 直接告诉你你上班已经变成了什么玩意儿</strong><br><br>
+      SBTI精神续作 · 同一只手写的职场荒诞DLC<br>
+      一样真实 · 一样离谱 · 就是不太一样
+    </div>
+    <button class="btn-start" onclick="startQuiz()">开始鉴定（别怕，怕也没用）</button>
+    <div class="disclaimer">⚠️ 本测试纯属娱乐，不是任何心理测评。<br>SBTI · 职场牛马篇<br>大陆用户访问可能需要科学上网。如有国内镜像欢迎投喂。</div>
+  </div>
+</div>
+
+<div id="page-quiz" class="page">
+  <div class="container">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="q-counter">1 / 26</span>
+        <span id="q-dim-hint"></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="options" id="options"></div>
+  </div>
+</div>
+
+<div id="page-loading" class="page">
+  <div class="container">
+    <div class="loading-emoji" id="loading-emoji">💼</div>
+    <div class="loading-text" id="loading-text">正在扫描你的牛马灵魂<span class="loading-dots"></span></div>
+  </div>
+</div>
+
+<div id="page-result" class="page">
+  <div class="result-card" id="result-card"></div>
+  <div class="result-actions">
+    <div class="share-hint">↑ 截图发朋友圈。别怕。大家都发了。 ↑</div>
+    <button class="btn-copy" onclick="copyShareText()">📋 复制分享文案</button>
+    <div class="btn-share-row">
+      <button class="btn-wechat" onclick="copyLink()">🔗 复制链接</button>
+      <button class="btn-save" onclick="restart()">不信。再来。</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const questions=[
+// O 存在感 (7题) - 混合人称 + 人格语言差异
+{d:'O',text:'部门群里领导发“收到请回复”，你一般会怎么做？',opts:[
+{t:'我精确卡在第7个回复，这件事我做得比KPI还认真。',s:0}, // 佛：认真但无意义的事
+{t:'我打了删删了打，最后发了个“。”，发完立刻后悔想撤回。',s:2}, // 疯：过度思考
+{t:'已读不回，当这条消息不存在。',s:1}]}, // 平衡：简单直接
+{d:'O',text:'团建KTV话筒突然递到你手里。',opts:[
+{t:'我假装接电话跑去走廊，四十分钟不敢回去。',s:0}, // 佛：逃避
+{t:'我硬着头皮唱了《好日子》，全场安静两秒，那两秒我感觉自己社死到天花板。',s:2}, // 疯：夸张社死
+{t:'我说不会唱，结果连唱两小时把全场唱自闭了。',s:1}]},
+{d:'O',text:'你突然怀疑：这个测试我是不是做过？',opts:[
+{t:'你把我问住了，我也不知道。',s:1}, // 佛：困惑、无所谓
+{t:'管他什么TI，再做一次呗，反正好玩。',s:0}, // 平衡：随意
+{t:'对哦……我是做过吗？我没有做过吗？我有做过吗？我记不清了……',s:2}]}, // 疯：反复、啰嗦、焦虑
+{d:'O',text:'茶水间碰到一个你永远记不住名字的同事，他跟你对视了。',opts:[
+{t:'0.3秒同时低头看手机，完美默契逃离。',s:0},
+{t:'尬聊了三分钟天气，双方都想死但谁也结束不了对话。',s:2},
+{t:'我死死盯着杯子假装研究刻度，其实杯子光滑得像镜子。',s:1}]},
+{d:'O',text:'周会领导突然cue你：“你觉得呢？”',opts:[
+{t:'我说“我同意”，其实我在想中午吃什么。',s:0},
+{t:'我准备了两天的看法，会后全组包括我自己都当这事没发生过。',s:2},
+{t:'我说“要不再讨论讨论”，成功把会议拖成加班，所有人用眼神杀我。',s:1}]},
+{d:'O',text:'你提完离职之后发生了什么？',opts:[
+{t:'三天后群里问文档，才发现我上周就走了。',s:0},
+{t:'群里刷了三十多条“不是吧”，后来发现他们在说我的烂摊子。',s:2},
+{t:'领导发“祝前程似锦”，我自己偷偷点了三个赞。',s:1}]},
+{d:'O',text:'一个不太熟的同事端着饭过来问：“这儿有人吗？”',opts:[
+{t:'我说“有，我同事马上来”，其实我想一个人吃。',s:0},
+{t:'我说“没没没你坐”，然后我们尴尬对坐吃了二十分钟。',s:2},
+{t:'我摇头继续低头吃饭，这是我今天最舒服的社交。',s:1}]},
+
+// B 领导关系 (6题)
+{d:'B',text:'领导周末晚上在群里发工作消息，你一般会？',opts:[
+{t:'秒回“收到”，回完继续躺平。',s:0},
+{t:'我看到了，但我选择已读不回，这是我们之间的默契。',s:2},
+{t:'我打了“好的”删了又打了“收到”，最后发了个👌，发完后悔到想死。',s:1}]},
+{d:'B',text:'领导朋友圈发了他自己写的公众号，你一般会怎么做？',opts:[
+{t:'点赞 + “深度好文”，其实我只看了标题。',s:0},
+{t:'我划走后纠结了十分钟要不要点赞，最后选择装死。',s:2},
+{t:'我不仅点赞还转发并设成领导可见，发完陷入深深的空虚。',s:1}]},
+{d:'B',text:'周五18:05，领导@全体成员。',opts:[
+{t:'我包已经背在身上了，但还是默默把包放了回去。',s:0},
+{t:'我直接假装没看到，手机“突然没电”然后跑路。',s:2},
+{t:'我用全身力气打出两个字“好的。” 打完灵魂已经出窍。',s:1}]},
+{d:'B',text:'领导说：“这个方案方向很好，但是——”',opts:[
+{t:'“但是”两个字一出来，我已经在心里开始加班了。',s:0},
+{t:'他在那说，我已经在心里重做了四版方案，第四版的我已经裸辞去丽江了。',s:2},
+{t:'我知道不管选哪个，今天都得加班。选吧。',s:1}]},
+{d:'B',text:'年终绩效谈话，领导说“你今年表现还不错”。',opts:[
+{t:'“不错”两个字像定时炸弹，我眼皮狂跳等他下一句。',s:0},
+{t:'快说数字啊大哥！你再不说我要原地去世了！',s:2},
+{t:'我们两个互相点头点头点头，像两只确认对方还活着的傻鸭子。',s:1}]},
+{d:'B',text:'你和领导两个人单独在电梯里，还有14层。',opts:[
+{t:'我脑子一热说了句“领导今天来得真早”，说完想死（当时是下午两点）。',s:0},
+{t:'我立刻掏出手机疯狂滑动黑屏，像在和外星人加密通讯。',s:2},
+{t:'我们同时开口说“最近忙吗”，然后同时回答“还好”，全程沉默14层。',s:1}]},
+
+// T 工作态度 (7题)
+{d:'T',text:'现在是周五15:07，你在干嘛？',opts:[
+{t:'屏幕上是Excel，后面是淘宝，淘宝后面是小红书，我在最里面。',s:0},
+{t:'我在冲最后一个KPI，其实前面九个我精神上已经放弃了。',s:2},
+{t:'我在认真规划下周的摸鱼路线，这件事我做得比KPI还虔诚。',s:1}]},
+{d:'T',text:'你今天的工作居然提前做完了，然后呢？',opts:[
+{t:'我立刻打开一个看了三个月的文档，开始第十八次假装认真看。',s:0},
+{t:'我直接开始做下一个任务——我就是这种让人讨厌的怪物。',s:2},
+{t:'我用省下来的时间好好发会儿呆，这是我最熟练的技能。',s:1}]},
+{d:'T',text:'企业微信突然“叮”了一声。',opts:[
+{t:'我全身一激灵，以为是微波炉叫我拿饭。',s:0}, // 佛：呆
+{t:'我0.2秒完成解锁点开已读，这已经是条件反射了。',s:2}, // 疯：过度敏感
+{t:'我设置了静音和震动啊……怎么还会响？我是不是幻听了？',s:1}]}, // 平衡：困惑+自我怀疑
+{d:'T',text:'现在是18:05，你对加班是什么态度？',opts:[
+{t:'我灵魂18:01就已经下班了，身体18:15慢慢跟上。',s:0},
+{t:'活没干完我走不了，这不是敬业，这是我有病。',s:2},
+{t:'我不回答这个问题，我要罢工。',s:1}]},
+{d:'T',text:'午休一个小时，你一般怎么过？',opts:[
+{t:'吃十分钟饭，剩下的五十分钟练习如何在工位上不被发现地睡觉。',s:0},
+{t:'边吃边看行业资讯，其实我就是怕安静下来。',s:2},
+{t:'出去走了一圈，班味淡了三分钟，回来以后班味加倍奉还。',s:1}]},
+{d:'T',text:'你手机里收藏了多少篇职场干货？',opts:[
+{t:'四百多篇，一篇都没打开过，但收藏这个动作让我觉得自己很上进。',s:0},
+{t:'我不收藏，我看完就忘。',s:2},
+{t:'收藏了，看了两段觉得自己已经学会了，然后关闭。',s:1}]},
+{d:'T',text:'你的简历上次更新是什么时候？',opts:[
+{t:'我每周都更新，这是我在公司唯一认真在做的事情。',s:0},
+{t:'入职那天更新的，我很稳定（也可能只是单纯懒）。',s:2},
+{t:'上次跟领导吵完架那天，改到凌晨三点，改完又默默删了。',s:1}]},
+
+// I 精神状态 (6题)
+{d:'I',text:'周一早上闹钟响了，你第一反应是？',opts:[
+{t:'身体起来了，灵魂还躺在周日的被窝里不肯走。',s:0},
+{t:'“我不是刚闭眼吗？？？”然后跟时间之神battle了七分钟，迟到了。',s:2},
+{t:'没啥感觉，起床而已，又不是什么大事。',s:1}]},
+{d:'I',text:'工资到账了，你的第一反应是？',opts:[
+{t:'看了一眼，然后当它不存在，继续过日子。',s:0},
+{t:'就这点钱？配得上我这一个月的精神损耗？？我要去HR门口堵人。',s:2},
+{t:'房租花呗信用卡三连扣完，我和余额大眼瞪小眼。',s:1}]},
+{d:'I',text:'同事升职了，你没有。',opts:[
+{t:'无所谓，我上班又不是为了升职。',s:0},
+{t:'我发了“恭喜”之后立刻小红书搜索“同事升职我却没有”。',s:2},
+{t:'我中午多加了一个鸡腿，这不是释怀，这是物理安慰。',s:1}]},
+{d:'I',text:'公司厕所对你来说意味着什么？',opts:[
+{t:'就是一个上厕所的地方啊……你问这个干嘛？',s:0},
+{t:'我的精神急诊室。只有在这里我敢对着空气骂出声。有一次骂完发现隔壁有人。',s:2},
+{t:'我在里面刷手机刷到腿麻，出来跟同事说肚子不舒服，其实我肚子好的很。',s:1}]},
+{d:'I',text:'有人跟我说“你最近班味好重”。',opts:[
+{t:'“是吗”，然后继续低头干活——我就是班味本味。',s:0},
+{t:'“你再说一遍？”（开始脑内回放他今天所有行为进行行为分析）',s:2},
+{t:'“确实。”然后打开淘宝搜“祛班味”，买了一堆又全退了。',s:1}]},
+{d:'I',text:'你觉得这个测试怎么样？',opts:[
+{t:'挺准的，我不想说话。',s:0},
+{t:'不准，但我还是会转发。',s:2},
+{t:'测完我觉得我该回去工作了……但我肯定不会。',s:1}]},
+];
+
+const loadingMsgs=[
+{emoji:'📱',text:'正在扫描你的群聊记录'},
+{emoji:'🧪',text:'正在注入不同人格的说话方式'},
+{emoji:'🌀',text:'正在测量你到底变成了什么玩意儿'},
+{emoji:'💀',text:'正在生成职场社死报告'},
+{emoji:'📋',text:'正在写判决书，别紧张'},
+{emoji:'🎭',text:'正在把你写进职场荒诞剧'},
+];
+
+const typeData={
+'隐舔摸佛':{
+name:'工位植物人',emoji:'🪴',color:'#4CAF50',
+code:'隐 · 舔 · 摸 · 佛',
+letterCode:'I K M Z',
+desc:'存在感为零，默默讨好领导，上班全程摸鱼，内心毫无波动。你是办公室里最安全的生物。\n\n没人记得你昨天穿了什么，甚至没人确定你今天到底来没来。你的秘密是：你比所有人都过得舒服。你已经把「在场但不存在」练成了一门邪修。领导夸你稳重，同事觉得你佛系，其实你只是在用最低功耗运行人生——地球 Online 里的低配挂机玩家。',
+survival:85,fireRisk:'低——裁员名单上根本找不到你的名字',
+catchphrase:'"嗯" "好嘟" "收到"',
+slackMethod:'戴着耳机假装听播客，实际在放白噪音发呆',
+nemesis:'职场恐怖分子',nemesisEmoji:'💣',
+partner:'禅定摆烂者',partnerEmoji:'🧘',pct:10,
+},
+'隐舔摸疯':{
+name:'带薪崩溃者',emoji:'😭',color:'#5C6BC0',
+code:'隐 · 舔 · 摸 · 疯',
+letterCode:'I K M N',
+desc:'表面岁月静好暗中摸鱼度日，但内心正在上演一出八百集的职场发疯文学。\n\n你在领导面前笑得很甜，转身冲进厕所做三组深呼吸。你的情绪就像薛定谔的猫——在打开厕所门之前，没人知道你到底在哭还是在刷小红书。领导夸你一句能续命三天，骂你一句能写三版辞职信。你不是不想外耗，你只是在等一个能体面离开的时机。',
+survival:60,fireRisk:'中——你的精神可能比工位先崩',
+catchphrase:'"素的素的" "哈哈没关系" "我先去趟厕所"',
+slackMethod:'厕所隔间里对着天花板放空，顺便刷两条裸辞vlog',
+nemesis:'模范员工',nemesisEmoji:'⭐',
+partner:'地下反贼',partnerEmoji:'🕵️',pct:12,
+},
+'隐舔卷佛':{
+name:'影子劳模',emoji:'👻',color:'#78909C',
+code:'隐 · 舔 · 卷 · 佛',
+letterCode:'I K W Z',
+desc:'你干了全组 80% 的活，但年终总结上你的名字出现在倒数第二页。\n\n勤勤恳恳、任劳任怨、从不发疯。领导觉得你「稳定」，同事觉得你「佛」，只有你的肝知道真相。如果你离职，至少三个脆皮同事要加班到崩溃。你不求表扬不争功劳，偶尔深夜想：这样值吗？然后第二天地铁上又开始回工作消息了。',
+survival:90,fireRisk:'极低——但你的功劳永远是别人的年终PPT素材',
+catchphrase:'"没事我来吧" "这个我顺手做了" "不用谢"',
+slackMethod:'你不摸鱼，鱼摸你',
+nemesis:'快乐混子',nemesisEmoji:'😎',
+partner:'独狼',partnerEmoji:'🐺',pct:7,
+},
+'隐舔卷疯':{
+name:'内伤式卷王',emoji:'🤕',color:'#FF7043',
+code:'隐 · 舔 · 卷 · 疯',
+letterCode:'I K W N',
+desc:'你是全公司最危险的存在——不是对别人，是对自己。\n\n不声不响加班到深夜，第二天还要笑着说「还好不累」。胃药吃到第三瓶了，但 OKR 完成率全组第一。同事以为你很佛，只有你的体检报告知道你在渡劫。你把所有压力吞进肚子，用加倍的班来消化——典型的牛马里的卷马。脆皮预警：你的身体迟早会替你喊停。',
+survival:70,fireRisk:'低——但猝死风险高，u1s1真的',
+catchphrase:'"还好" "没事" "我再改改"',
+slackMethod:'什么是摸鱼？是某种工作方法论吗？',
+nemesis:'快乐混子',nemesisEmoji:'😎',
+partner:'影子劳模',partnerEmoji:'👻',pct:8,
+},
+'隐刚摸佛':{
+name:'禅定摆烂者',emoji:'🧘',color:'#AB47BC',
+code:'隐 · 刚 · 摸 · 佛',
+desc:'你已经达到了「带薪修仙」的最高境界。找不到人、叫不动、领导也管不了。\n\n不是因为你硬气，而是你已经从灵魂深处接受了一切。你像办公室里的一棵绿萝——在那里，但不需要关注。偶尔浇点水（发工资），你就能继续光合作用。你的人生哲学是：如何呢又能怎，工资到手准时下班，爱你老己。地球 Online 的最佳挂机点就是你的工位。',
+survival:75,fireRisk:'中——如果有人想起你的存在的话',
+catchphrase:'"无所谓" "都行" "随便"',
+slackMethod:'已经不需要摸鱼了，因为整个人就是一条鱼',
+nemesis:'职场战神',nemesisEmoji:'⚔️',
+partner:'工位植物人',partnerEmoji:'🪴',pct:6,
+},
+'隐刚摸疯':{
+name:'地下反贼',emoji:'🕵️',color:'#E53935',
+code:'隐 · 刚 · 摸 · 疯',
+desc:'表面上你是个安静的普通牛马，但你的备忘录里已存了 47 版辞职信草稿和 12 条领导黑历史截图。\n\n你是公司最大的不稳定因素——但没人知道，因为你的反抗全在脑内。每天用"好的""收到"回复领导，内心画外音需要消音处理。你不是不敢外耗，你在等一个最佳时机一击必杀。你的小红书收藏夹里全是"裸辞后的第一天"和"仲裁流程详解"。',
+survival:50,fireRisk:'高——不是被裁，是你哪天突然NPC觉醒了',
+catchphrase:'"好的"（去你的）"收到"（收你大爷）',
+slackMethod:'上班时间刷 BOSS 直聘，且已收藏 23 个新坑位',
+nemesis:'模范员工',nemesisEmoji:'⭐',
+partner:'带薪崩溃者',partnerEmoji:'😭',pct:8,
+},
+'隐刚卷佛':{
+name:'独狼',emoji:'🐺',color:'#455A64',
+code:'隐 · 刚 · 卷 · 佛',
+desc:'不社交、不拍马屁、不废话。你的世界里只有三件事：来、干活、走。\n\n你是老板最想留但最留不住的人——你对任何人都没有依赖感，随时可以起身离开。工位永远整洁，就像你的态度：高效、冷淡、一尘不染。别人觉得你高冷，其实你只是觉得社交没必要。你是地球 Online 里的单机玩家，从不组队，但通关速度比谁都快。',
+survival:88,fireRisk:'极低——但你可能自己先走',
+catchphrase:'"嗯" "做完了" "我先走了"',
+slackMethod:'你不摸鱼——活干完就准时下班，比摸鱼更高级',
+nemesis:'办公室吉祥物',nemesisEmoji:'🧸',
+partner:'影子劳模',partnerEmoji:'👻',pct:5,
+},
+'隐刚卷疯':{
+name:'燃烧的沉默者',emoji:'🔥',color:'#FF6F00',
+code:'隐 · 刚 · 卷 · 疯',
+desc:'沉默寡言但疯狂输出，精神状态在「天才」和「建议就医」之间反复横跳。\n\n你不说话不代表没想法——你的想法多到大脑已经开始过热。你像一座沉默的火山，平时人畜无害，但岩浆一直在涌。同事不理解你为什么能一言不发写八小时方案，因为他们不知道你脑内的 BGM 是重金属。你是办公室里班味最重但最不像有班味的人。',
+survival:65,fireRisk:'低——但精神科建议你挂个号',
+catchphrase:'"……"（沉默三分钟后突然输出一万字方案）',
+slackMethod:'你在摸鱼的时候看起来比工作还认真',
+nemesis:'办公室吉祥物',nemesisEmoji:'🧸',
+partner:'独狼',partnerEmoji:'🐺',pct:4,
+},
+'显舔摸佛':{
+name:'办公室吉祥物',emoji:'🧸',color:'#FFB300',
+code:'显 · 舔 · 摸 · 佛',
+desc:'你每天最早到——因为要和所有人打招呼。每天最晚走——因为聊天忘了时间。\n\n全组 KPI 倒数但全公司人缘第一。领导喜欢你因为你捧得好，同事喜欢你因为你从不卷任何人。你用行动证明了职场铁律：会做人比会做事有用一万倍。你是办公室里的情绪价值供应商，没有你大家觉得少了点什么——可能是快乐，也可能是热闹。',
+survival:80,fireRisk:'低——裁了你谁来活跃气氛？谁来拼单？',
+catchphrase:'"哈哈哈哈" "走走走一起" "下班去吃火锅！"',
+slackMethod:'聊天就是你的工作，而且 KPI 拉满',
+nemesis:'独狼',nemesisEmoji:'🐺',
+partner:'快乐混子',partnerEmoji:'😎',pct:7,
+},
+'显舔摸疯':{
+name:'表演型打工人',emoji:'🎭',color:'#EC407A',
+code:'显 · 舔 · 摸 · 疯',
+desc:'你把「看起来在忙」发展成了一门行为艺术。屏幕上永远有个 Excel 但鼠标从不动。\n\n领导路过时你会突然皱眉假装深度思考，但脑子里想的是今晚吃什么。你一天的演技消耗比百花奖影后还大——区别是人家有奖杯，你只有基本工资。你对着空气打电话说「嗯嗯这个方案我再看看」的样子，堪称当代职场发疯文学的行为艺术分支。预制打工人，说的就是你。',
+survival:55,fireRisk:'中高——万一领导哪天认真看你屏幕呢',
+catchphrase:'"最近真的好忙" "这个我跟一下" "马上处理"',
+slackMethod:'全方位沉浸式表演型摸鱼，自成流派，已出师',
+nemesis:'独狼',nemesisEmoji:'🐺',
+partner:'办公室吉祥物',partnerEmoji:'🧸',pct:9,
+},
+'显舔卷佛':{
+name:'模范员工',emoji:'⭐',color:'#FFC107',
+code:'显 · 舔 · 卷 · 佛',
+desc:'社交到位、领导喜欢、业绩拉满、心态还稳。你是打工人里的 BUG——完美到不像真人。\n\n但同事可能暗中不太喜欢你，因为你的存在衬得所有人像废物。你是表彰大会常客，也是茶水间被吐槽最多的人。代价是什么？你可能已经忘了除了"XX公司的XX"之外自己还有什么身份。你的活人感很低，但你的 KPI 很高。这种预制人生，你甘心吗？',
+survival:95,fireRisk:'几乎为零——你是裁员风暴里的安全屋',
+catchphrase:'"这个我来" "没问题" "已完成"',
+slackMethod:'你不需要摸鱼，因为你真的热爱工作（或者你在骗自己）',
+nemesis:'地下反贼',nemesisEmoji:'🕵️',
+partner:'影子劳模',partnerEmoji:'👻',pct:3,
+},
+'显舔卷疯':{
+name:'职场战神',emoji:'⚔️',color:'#D32F2F',
+code:'显 · 舔 · 卷 · 疯',
+desc:'全方位卷到公司没有一个人不认识你。加班最多、汇报最勤、朋友圈晒加班最频。\n\n你的年终总结可以直接出书，体检报告也可以——《一个脆皮器官的挣扎史》。你不是在工作，你在用命换钱。同事怕你不是因为你厉害，而是因为你那种眼神像是随时会拉人一起加班。你的班味已经浓到可以物理攻击周围的人了。真的，停下来想想值不值。',
+survival:45,fireRisk:'极低——但猝死风险极高',
+catchphrase:'"没事我还能顶" "这个项目我扛了" "睡什么睡起来卷"',
+slackMethod:'你认为摸鱼是一种犯罪',
+nemesis:'禅定摆烂者',nemesisEmoji:'🧘',
+partner:'内伤式卷王',partnerEmoji:'🤕',pct:4,
+},
+'显刚摸佛':{
+name:'快乐混子',emoji:'😎',color:'#26C6DA',
+code:'显 · 刚 · 摸 · 佛',
+letterCode:'ERMZ',
+desc:'你是全公司最快乐的人。存在感爆棚、领导管不了、活不怎么干、心态贼好。\n\n你用每天八小时证明了：上班也可以是享受——只要你不上班。同事羡慕你，领导头疼你，HR 想裁你但发现工龄太长赔偿太贵。你已经赢了。你不是在摆烂，你在用行为艺术诠释「人间清醒」。你的工牌背面写着"爱你老己"，每天上班第一件事是给自己倒杯咖啡，然后开始今日份的带薪享乐。',
+survival:70,fireRisk:'取决于 N+1 赔偿金额',
+catchphrase:'"急什么" "下班了下班了" "人生苦短及时行乐"',
+slackMethod:'光明正大地摸，摸出了信仰，摸成了流派',
+nemesis:'内伤式卷王',nemesisEmoji:'🤕',
+partner:'办公室吉祥物',partnerEmoji:'🧸',pct:6,
+},
+'显刚摸疯':{
+name:'职场恐怖分子',emoji:'💣',color:'#FF5722',
+code:'显 · 刚 · 摸 · 疯',
+letterCode:'ERMN',
+desc:'高调、不服管、不干活、精神还不稳定。HR 看到你的名字就血压飙升。\n\n你是办公室里的行走炸弹，每天在「辞职」「骂领导」「掀桌子」的边缘疯狂试探。所有人都在赌你哪天爆炸。好消息是你活得很真实有活人感，坏消息是这种真实保质期不长。你是职场发疯文学的行走代言人——别人只敢在工牌上写"薪尽自然梁"，你直接贴脸开大。',
+survival:30,fireRisk:'极高——不是被裁，是双向奔赴',
+catchphrase:'"不是，这合理吗？" "我不干了" "谁爱干谁干"',
+slackMethod:'你已经不是在摸鱼了，你在罢工',
+nemesis:'工位植物人',nemesisEmoji:'🪴',
+partner:'地下反贼',partnerEmoji:'🕵️',pct:3,
+},
+'显刚卷佛':{
+name:'不可替代的刺头',emoji:'🦔',color:'#009688',
+code:'显 · 刚 · 卷 · 佛',
+letterCode:'ERWZ',
+desc:'有本事的人脾气都大，说的就是你。领导骂不得、同事惹不起、公司就是离不开。\n\n你的傲慢来自实力，你的刚正来自底气。你不讨好任何人，因为你的代码/方案/业绩会替你说话。代价是——你在公司没有真正的朋友。但你可能也不在乎。你是那种让老板又爱又恨的存在：有你头疼，没你更头疼。你是地球 Online 里的肝帝玩家——满级装备但从不社交。',
+survival:85,fireRisk:'极低——裁你等于自断一臂',
+catchphrase:'"这个我说了算" "方案有问题" "我直接改了"',
+slackMethod:'你高效到摸鱼时间都是别人的加班时间',
+nemesis:'表演型打工人',nemesisEmoji:'🎭',
+partner:'独狼',partnerEmoji:'🐺',pct:5,
+},
+'显刚卷疯':{
+name:'走火入魔者',emoji:'🌋',color:'#B71C1C',
+code:'显 · 刚 · 卷 · 疯',
+letterCode:'ERWN',
+desc:'又显又刚又卷又疯——你已经不是在上班了，你在渡劫。\n\n你的能量场强到周围同事都感受到气压变化。你是那种半夜两点回邮件、第二天第一个到公司、然后在会上跟领导拍桌子的狠人。你的班味已经浓缩成了固体。你的精神力超越了常人理解范围——不是发疯文学，是发疯现实主义。建议现在就放下手机，深呼吸三次，然后拨打 12320 心理援助热线。不是开玩笑。',
+survival:35,fireRisk:'不好说——你可能先裁了公司',
+catchphrase:'"你们怎么还不急" "这个必须改" "我没疯你们才疯了"',
+slackMethod:'你的鱼已经被你卷死了',
+nemesis:'禅定摆烂者',nemesisEmoji:'🧘',
+partner:'燃烧的沉默者',partnerEmoji:'🔥',pct:3,
+},
+};
+
+let shuffled=[],current=0,scores={O:0,B:0,T:0,I:0},lastResult=null;
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz(){
+  shuffled=[...questions].sort(()=>Math.random()-.5);
+  current=0; scores={O:0,B:0,T:0,I:0};
+  showPage('page-quiz'); renderQuestion();
+}
+
+function renderQuestion(){
+  const q=shuffled[current];
+  document.getElementById('q-counter').textContent=`${current+1} / ${shuffled.length}`;
+  document.getElementById('progress-fill').style.width=`${(current/shuffled.length)*100}%`;
+  document.getElementById('q-text').textContent=q.text;
+  const wrap=document.getElementById('options');
+  wrap.innerHTML='';
+  [...q.opts].sort(()=>Math.random()-.5).forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.textContent=opt.t;
+    btn.onclick=()=>selectOption(btn,q.d,opt.s);
+    wrap.appendChild(btn);
+  });
+}
+
+function selectOption(btn,dim,score){
+  document.querySelectorAll('.opt-btn').forEach(b=>{b.onclick=null;b.style.opacity='.5'});
+  btn.style.opacity='1'; btn.classList.add('selected','flash');
+  scores[dim]+=score;
+  setTimeout(()=>{current++;current>=shuffled.length?showLoading():renderQuestion()},350);
+}
+
+function showLoading(){
+  showPage('page-loading');
+  let i=0;
+  const iv=setInterval(()=>{
+    i++;
+    if(i>=loadingMsgs.length){clearInterval(iv);setTimeout(showResult,800);return}
+    document.getElementById('loading-emoji').textContent=loadingMsgs[i].emoji;
+    document.getElementById('loading-text').innerHTML=loadingMsgs[i].text+'<span class="loading-dots"></span>';
+  },700);
+}
+
+function showResult(){
+  const O=scores.O>7?'显':'隐';
+  const B=scores.B>6?'刚':'舔';
+  const T=scores.T>7?'卷':'摸';
+  const I=scores.I>6?'疯':'佛';
+  const key=O+B+T+I;
+  const t=typeData[key];
+  if(!t){console.error('Type not found:',key);return}
+  lastResult={key,name:t.name,emoji:t.emoji,code:t.code,letterCode:t.letterCode||'????',pct:t.pct};
+  const oPct=Math.round(scores.O/14*100);
+  const bPct=Math.round(scores.B/12*100);
+  const tPct=Math.round(scores.T/14*100);
+  const iPct=Math.round(scores.I/12*100);
+  const card=document.getElementById('result-card');
+  card.innerHTML=`
+    <div class="rc-header">OBTI · 职场牛马格鉴定报告</div>
+    <div class="rc-emoji">${t.emoji}</div>
+    <div style="margin:8px 0 4px;font-size:18px;letter-spacing:5px;color:#a5a5ff;font-family:monospace">${t.letterCode}</div>
+    <div style="margin-bottom:16px;font-size:15px;color:#888">${t.code}</div>
+    <div class="rc-name" style="color:${t.color}">${t.name}</div>
+    <div class="rc-desc">${t.desc.replace(/\n/g,'<br>')}</div>
+    <div class="rc-divider"></div>
+    <div class="dim-section-title">— 四 维 扫 描 —</div>
+    ${dimBar('隐 (I)','显 (E)',oPct,t.color)}
+    ${dimBar('舔 (K)','刚 (R)',bPct,t.color)}
+    ${dimBar('摸 (M)','卷 (W)',tPct,t.color)}
+    ${dimBar('佛 (Z)','疯 (N)',iPct,t.color)}
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-label">🛡️ 职场生存指数</div><div class="stat-value">${t.survival} / 100</div>
+        <div class="survival-bar"><div class="survival-fill" style="width:${t.survival}%;background:${t.survival>=70?'#4CAF50':t.survival>=45?'#FF9800':'#f44336'}"></div></div></div>
+      <div class="stat-item"><div class="stat-label">⚠️ 被裁风险</div><div class="stat-value">${t.fireRisk}</div></div>
+      <div class="stat-item"><div class="stat-label">💬 口头禅</div><div class="stat-value">${t.catchphrase}</div></div>
+      <div class="stat-item"><div class="stat-label">🐟 摸鱼方式</div><div class="stat-value">${t.slackMethod}</div></div>
+    </div>
+    <div class="rc-match">
+      <div class="match-card"><div class="match-title">⚡ 天生冤家</div><div class="match-name">${t.nemesisEmoji} ${t.nemesis}</div><div class="match-type">遇到请绕道</div></div>
+      <div class="match-card"><div class="match-title">🤝 最佳搭档</div><div class="match-name">${t.partnerEmoji} ${t.partner}</div><div class="match-type">遇到请珍惜</div></div>
+    </div>
+    <div class="rc-pct"><strong>${t.pct}%</strong> 的职场牛马和你一样</div>
+    <div class="rc-footer">OBTI · SBTI职场牛马篇 · 纯娱乐 · 别太当真<br><span class="rc-footer-url">测测你上班变成了什么玩意儿 →</span></div>`;
+  showPage('page-result');
+  document.getElementById('page-result').scrollTop=0;
+}
+
+function dimBar(l,r,pct,c){
+  return `<div class="dim-row"><div class="dim-label">${l}</div><div class="dim-bar-wrap"><div class="dim-bar" style="width:${pct}%;background:${c}"></div></div><div class="dim-label-r">${r}</div></div>`;
+}
+
+function restart(){showPage('page-landing')}
+
+function copyShareText(){
+  if(!lastResult) return;
+  const url=location.href.split('#')[0];
+  const msgs=[
+    `我的OBTI结果是「${lastResult.name}」${lastResult.emoji}\n${lastResult.code}\n只有${lastResult.pct}%的职场牛马跟我一样。\n\nSBTI测完了你这个人，OBTI测的是你上班变成了什么玩意儿→\n${url}`,
+    `刚测了个OBTI，我是「${lastResult.name}」${lastResult.emoji}，全球${lastResult.pct}%的牛马跟我同款。你是什么职场牛马？\n${url}`,
+    `SBTI的职场牛马篇出了。我测出来是「${lastResult.name}」${lastResult.emoji}。笑死。你也来测测你变成了什么玩意儿→\n${url}`,
+  ];
+  const msg=msgs[Math.floor(Math.random()*msgs.length)];
+  clipCopy(msg,'分享文案已复制，直接粘贴到微信！');
+}
+
+function copyLink(){
+  const url=location.href.split('#')[0];
+  clipCopy(url,'链接已复制！');
+}
+
+function clipCopy(text,tip){
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>toast(tip)).catch(()=>fallbackCopy(text,tip));
+  }else{fallbackCopy(text,tip)}
+}
+
+function fallbackCopy(text,tip){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.cssText='position:fixed;left:-9999px';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');toast(tip)}catch(e){toast('复制失败，请长按截图分享')}
+  document.body.removeChild(ta);
+}
+
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2000);
+}
+
+(function(){
+  const emojis=['💼','🐟','😭','🧘','💣','⭐','🎭','😎','🪴','🔥','🐺','🦔','⚔️','🌋','🧸','🤕'];
+  const bg=document.getElementById('landing-bg');
+  emojis.forEach((e,i)=>{
+    const span=document.createElement('span');
+    span.textContent=e;
+    span.style.left=(Math.random()*90+5)+'%';
+    span.style.animationDelay=(i*0.8)+'s';
+    span.style.animationDuration=(10+Math.random()*8)+'s';
+    bg.appendChild(span);
+  });
+})();
+</script>
+</body>
+</html>
